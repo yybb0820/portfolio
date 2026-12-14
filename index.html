@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yubin Hwang | Film / Production Design Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#701A1A; --lime:#E6FF9B; --white:#fff; --font:"Inter","Noto Sans KR",sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--font); font-weight:300; line-height:1.65; color:var(--red); background:var(--lime); }
+  a { color:inherit; }
+  a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
+  img { display:block; width:100%; height:100%; object-fit:cover; }
+  .slide { padding:8vh 5vw; }
+
+  /* 이미지 자리: 사진이 없으면 점선 박스로 보임 */
+  .ph { position:relative; overflow:hidden; border:1px dashed currentColor; }
+  .ph::before { content:attr(data-label); position:absolute; inset:0; display:grid; place-items:center; font-size:12px; text-align:center; padding:8px; opacity:.7; }
+  .ph img { position:relative; }
+
+  /* 1. 인트로 */
+  .intro { min-height:100vh; background:var(--red); color:var(--lime); display:flex; flex-direction:column; justify-content:space-between; }
+  .intro h1 { font-weight:300; font-size:clamp(40px,7.5vw,112px); line-height:1.12; letter-spacing:-0.02em; }
+  .intro small { display:block; font-size:12px; line-height:1.5; }
+
+  /* 2. 소개 */
+  .about { min-height:100vh; display:grid; grid-template-columns:minmax(220px,1fr) 1.4fr; gap:5vw; align-content:center; }
+  .about .ph { aspect-ratio:3/4; }
+  .about h2 { font-weight:400; font-size:clamp(20px,2.4vw,30px); line-height:1.35; margin-top:20px; }
+  .about .text { columns:2; column-gap:2.5vw; font-size:13px; line-height:1.75; }
+  .about .text p { margin-bottom:1em; }
+
+  /* 3. 목차 (스틸컷 세로 스택) */
+  .contents h2 { font-weight:400; font-size:18px; margin-bottom:6vh; }
+  .row { display:grid; grid-template-columns:1fr minmax(0,2.4fr) 1fr; align-items:center; text-decoration:none; }
+  .row .frame { margin:0 auto; aspect-ratio:2.1/1; }
+  .row:hover .frame { filter:saturate(1.3); }
+  .row .no { font-size:clamp(13px,1.4vw,18px); }
+  .row .ttl { text-align:right; font-size:clamp(13px,1.4vw,18px); }
+  .row .ttl i { display:block; font-style:normal; font-size:12px; opacity:.7; }
+
+  /* 4. 작품 */
+  .work-head { padding-bottom:0; }
+  .work-head .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3vh; }
+  .work-head h3 { font-weight:300; font-size:clamp(40px,9vw,128px); line-height:1.05; letter-spacing:-0.03em; margin-bottom:5vh; }
+  .hero { aspect-ratio:2.1/1; }
+  .info { display:grid; grid-template-columns:1fr 1.4fr; gap:5vw; padding:5vh 0 8vh; }
+  .info dl { display:grid; grid-template-columns:5em 1fr; gap:6px 12px; font-size:14px; }
+  .info dt { opacity:.65; }
+  .info p { font-size:15px; max-width:34em; }
+
+  .process { background:var(--white); }
+  .process h4 { font-weight:400; font-size:18px; margin-bottom:4vh; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:8vh; font-size:13px; }
+  .steps b { display:block; font-weight:500; font-size:15px; margin-bottom:4px; }
+  .collage { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; align-items:start; }
+  .collage figure { grid-column:span 4; }
+  .collage figcaption { font-size:11px; margin-top:6px; }
+  .collage figure:nth-child(1) { grid-column:1/5; } .collage figure:nth-child(1) .ph { aspect-ratio:4/3; }
+  .collage figure:nth-child(2) { grid-column:5/8; margin-top:8vh; } .collage figure:nth-child(2) .ph { aspect-ratio:3/4; }
+  .collage figure:nth-child(3) { grid-column:8/13; } .collage figure:nth-child(3) .ph { aspect-ratio:16/10; }
+  .collage figure:nth-child(4) { grid-column:2/6; } .collage figure:nth-child(4) .ph { aspect-ratio:1; }
+  .collage figure:nth-child(5) { grid-column:6/10; margin-top:6vh; } .collage figure:nth-child(5) .ph { aspect-ratio:4/3; }
+  .collage figure:nth-child(6) { grid-column:10/13; } .collage figure:nth-child(6) .ph { aspect-ratio:3/4; }
+  .back { display:inline-block; margin-top:6vh; font-size:13px; }
+
+  /* 연락 */
+  .contact { background:var(--red); color:var(--lime); min-height:60vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
+  .contact h2 { font-weight:300; font-size:clamp(32px,6vw,80px); line-height:1.1; }
+  .contact a { font-size:clamp(16px,2vw,24px); }
+
+  @media (max-width:760px) {
+    .about, .info { grid-template-columns:1fr; }
+    .about .text { columns:1; }
+    .steps { grid-template-columns:1fr 1fr; }
+    .row { grid-template-columns:auto minmax(0,1fr) auto; gap:8px; }
+    .row .frame { width:100% !important; }
+    .collage figure, .collage figure:nth-child(n) { grid-column:span 6; margin-top:0; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<header class="slide intro">
+  <h1>Film / Production Design<br>Portfolio By<br>Yubin Hwang</h1>
+  <div>
+    <small>학교 · 학과 · 기간을 여기에 적어주세요</small>
+    <small>학교 · 학과 · 기간을 여기에 적어주세요</small>
+  </div>
+</header>
+
+<section class="slide about">
+  <div>
+    <div class="ph" data-label="프로필 사진 (images/portrait.jpg)"><img src="images/portrait.jpg" alt="Yubin Hwang 프로필" onerror="this.remove()"></div>
+    <h2>About ME<br>/ Yubin Hwang</h2>
+  </div>
+  <div class="text">
+    <p>자기소개를 적어주세요. 영화 연출과 미술을 함께 하게 된 계기, 작업할 때 중요하게 생각하는 것을 써주세요.</p>
+    <p>학력, 수상, 참여한 작품을 간단히 적어도 좋아요. 이 영역은 두 단으로 나뉘어 보여요.</p>
+    <p>연출로 이야기의 틀을 만들고, 미술로 그 이야기가 사는 공간을 만듭니다.</p>
+  </div>
+</section>
+
+<section class="slide contents" id="contents">
+  <h2>Contents</h2>
+  <div id="toc"></div>
+</section>
+
+<div id="works"></div>
+
+<footer class="slide contact">
+  <h2>Yubin Hwang</h2>
+  <a href="mailto:your@email.com">your@email.com</a>
+  <a href="https://instagram.com/" rel="noopener">Instagram</a>
+</footer>
+
+<script>
+/* ▼▼ 여기만 고치면 돼요. 작품 순서 = 목차 순서 ▼▼ */
+const works = [
+  { id:"tropic", cat:"Production Design", title:"Tropic", year:"2025", role:"프로덕션 디자인", format:"단편 영화", img:"images/tropic.jpg",
+    desc:"작품 소개와 미술 컨셉을 적어주세요. 공간의 색, 재료, 참고한 시대나 장소를 쓰면 좋아요." },
+  { id:"masks", cat:"Production Design", title:"미술작업 제목", year:"2025", role:"프로덕션 디자인", format:"단편 영화", img:"images/masks.jpg",
+    desc:"가면 소품 제작 등 맡은 역할과 컨셉을 적어주세요." },
+  { id:"dance-for-us", cat:"Film Direct / Scenario", title:"Dance for us", year:"2023", role:"연출 · 각본", format:"단편 영화", img:"images/dance-for-us.jpg",
+    desc:"작품 줄거리와 연출 의도를 적어주세요." },
+  { id:"munster-dom", cat:"Film Direct / Scenario", title:"Love in Munster Dom", year:"2025", role:"연출 · 각본", format:"단편 영화", img:"images/munster-dom.jpg",
+    desc:"작품 줄거리와 연출 의도를 적어주세요." }
+];
+const stepSets = {
+  "Production Design":[["리서치","레퍼런스와 시대, 장소 조사"],["스케치 · 도면","공간 도면과 컨셉 스케치"],["제작","소품과 세트 제작 과정"],["현장","세팅과 촬영 현장"]],
+  "Film Direct / Scenario":[["시나리오","각본 집필과 수정"],["콘티","스토리보드와 샷 리스트"],["촬영 준비","로케이션, 캐스팅, 리허설"],["연출 현장","촬영과 후반 작업"]]
+};
+const widths = [46, 60, 72, 56];
+const pad = n => "(" + String(n).padStart(3,"0") + ")";
+
+document.getElementById("toc").innerHTML = works.map((w,i) =>
+  `<a class="row" href="#${w.id}"><span class="no">${pad(i+1)}</span>
+   <div class="frame ph" data-label="${w.title}" style="width:${widths[i%4]}%"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
+   <span class="ttl">${w.title}<i>${w.cat}</i></span></a>`).join("");
+
+document.getElementById("works").innerHTML = works.map((w,i) => {
+  const steps = stepSets[w.cat].map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join("");
+  const figs = [1,2,3,4,5,6].map(n =>
+    `<figure><div class="ph" data-label="작업과정 사진 ${n} (images/${w.id}-process-${n}.jpg)"><img src="images/${w.id}-process-${n}.jpg" alt="${w.title} 작업과정 ${n}" onerror="this.remove()"></div><figcaption>${n} 설명을 적어주세요</figcaption></figure>`).join("");
+  return `
+  <section class="slide work-head" id="${w.id}">
+    <div class="top"><span>${pad(i+1)}</span><span>${w.cat}</span></div>
+    <h3>${w.title}</h3>
+    <div class="hero ph" data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
+    <div class="info">
+      <dl><dt>Year</dt><dd>${w.year}</dd><dt>Role</dt><dd>${w.role}</dd><dt>Format</dt><dd>${w.format}</dd></dl>
+      <p>${w.desc}</p>
+    </div>
+  </section>
+  <section class="slide process">
+    <h4>Process</h4>
+    <div class="steps">${steps}</div>
+    <div class="collage">${figs}</div>
+    <a class="back" href="#contents">목차로 돌아가기</a>
+  </section>`;
+}).join("");
+</script>
+</body>
+</html>
