@@ -7,78 +7,87 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#701A1A; --lime:#E6FF9B; --white:#fff; --font:"Inter","Noto Sans KR",sans-serif; }
+  :root { --red:#701A1A; --lime:#E6FF9B; --font:"Inter","Noto Sans KR",sans-serif; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
   body { font-family:var(--font); font-weight:300; line-height:1.65; color:var(--red); background:var(--lime); }
   a { color:inherit; }
   a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
-  img { display:block; width:100%; height:100%; object-fit:cover; }
+  img { display:block; width:100%; height:auto; }
   .slide { padding:8vh 5vw; }
 
-  /* 이미지 자리: 사진이 없으면 점선 박스로 보임 */
-  .ph { position:relative; overflow:hidden; border:1px dashed currentColor; }
+  /* 이미지 자리: 사진이 없으면 점선 박스 */
+  .ph { position:relative; overflow:hidden; border:1px dashed currentColor; min-height:90px; }
+  .ph:has(img) { border:0; min-height:0; }
   .ph::before { content:attr(data-label); position:absolute; inset:0; display:grid; place-items:center; font-size:12px; text-align:center; padding:8px; opacity:.7; }
   .ph img { position:relative; }
 
-  /* 1. 인트로 */
+  /* 인트로 */
   .intro { min-height:100vh; background:var(--red); color:var(--lime); display:flex; flex-direction:column; justify-content:space-between; }
   .intro h1 { font-weight:300; font-size:clamp(40px,7.5vw,112px); line-height:1.12; letter-spacing:-0.02em; }
   .intro small { display:block; font-size:12px; line-height:1.5; }
 
-  /* 2. 소개 */
+  /* About */
   .about { min-height:100vh; display:grid; grid-template-columns:minmax(220px,1fr) 1.4fr; gap:5vw; align-content:center; }
-  .about .ph { aspect-ratio:3/4; }
+  .about .ph { aspect-ratio:1; }
+  .about .ph img { height:100%; object-fit:cover; }
   .about h2 { font-weight:400; font-size:clamp(20px,2.4vw,30px); line-height:1.35; margin-top:20px; }
   .about .text { columns:2; column-gap:2.5vw; font-size:13px; line-height:1.75; }
   .about .text p { margin-bottom:1em; }
 
-  /* 3. 목차 (스틸컷 세로 스택) */
+  /* 목차 */
   .contents h2 { font-weight:400; font-size:18px; margin-bottom:6vh; }
-  .row { display:grid; grid-template-columns:1fr minmax(0,2.4fr) 1fr; align-items:center; text-decoration:none; }
-  .row .frame { margin:0 auto; aspect-ratio:2.1/1; }
+  .row { display:grid; grid-template-columns:1fr minmax(0,2.4fr) 1fr; align-items:center; text-decoration:none; margin-bottom:clamp(8px,1.1vw,16px); }
+  .row .frame { margin:0 auto; }
   .row:hover .frame { filter:saturate(1.3); }
-  .row .no { font-size:clamp(13px,1.4vw,18px); }
-  .row .ttl { text-align:right; font-size:clamp(13px,1.4vw,18px); }
+  .row .no, .row .ttl { font-size:clamp(13px,1.4vw,18px); }
+  .row .ttl { text-align:right; }
   .row .ttl i { display:block; font-style:normal; font-size:12px; opacity:.7; }
 
-  /* 4. 작품 */
-  .work-head { padding-bottom:0; }
+  /* 작품 첫 화면 */
+  .work-head { padding-bottom:6vh; }
   .work-head .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3vh; }
-  .work-head h3 { font-weight:300; font-size:clamp(40px,9vw,128px); line-height:1.05; letter-spacing:-0.03em; margin-bottom:5vh; }
+  .work-head h3 { font-weight:300; font-size:clamp(40px,9vw,128px); line-height:1.05; letter-spacing:-0.03em; }
+  .work-head .ko { font-size:clamp(16px,2vw,26px); margin:8px 0 5vh; }
   .hero { aspect-ratio:2.1/1; }
-  .info { display:grid; grid-template-columns:1fr 1.4fr; gap:5vw; padding:5vh 0 8vh; }
-  .info dl { display:grid; grid-template-columns:5em 1fr; gap:6px 12px; font-size:14px; }
+  .hero img { height:100%; object-fit:cover; }
+  .info { display:grid; grid-template-columns:1.1fr 1fr; gap:5vw; padding:5vh 0 4vh; font-size:14px; }
+  .info dl { display:grid; grid-template-columns:12em 1fr; gap:10px 12px; }
   .info dt { opacity:.65; }
-  .info p { font-size:15px; max-width:34em; }
+  .info p { max-width:30em; }
+  .stepnav { display:flex; flex-wrap:wrap; gap:10px; }
+  .stepnav a, .sn a { text-decoration:none; font-size:13px; border:1px solid currentColor; border-radius:99px; padding:4px 16px; }
+  .stepnav a:hover, .sn a:hover { background:var(--red); color:var(--lime); }
 
-  .process { background:var(--white); }
-  .process h4 { font-weight:400; font-size:18px; margin-bottom:4vh; }
-  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-bottom:8vh; font-size:13px; }
-  .steps b { display:block; font-weight:500; font-size:15px; margin-bottom:4px; }
-  .collage { display:grid; grid-template-columns:repeat(12,1fr); gap:14px; align-items:start; }
-  .collage figure { grid-column:span 4; }
-  .collage figcaption { font-size:11px; margin-top:6px; }
-  .collage figure:nth-child(1) { grid-column:1/5; } .collage figure:nth-child(1) .ph { aspect-ratio:4/3; }
-  .collage figure:nth-child(2) { grid-column:5/8; margin-top:8vh; } .collage figure:nth-child(2) .ph { aspect-ratio:3/4; }
-  .collage figure:nth-child(3) { grid-column:8/13; } .collage figure:nth-child(3) .ph { aspect-ratio:16/10; }
-  .collage figure:nth-child(4) { grid-column:2/6; } .collage figure:nth-child(4) .ph { aspect-ratio:1; }
-  .collage figure:nth-child(5) { grid-column:6/10; margin-top:6vh; } .collage figure:nth-child(5) .ph { aspect-ratio:4/3; }
-  .collage figure:nth-child(6) { grid-column:10/13; } .collage figure:nth-child(6) .ph { aspect-ratio:3/4; }
-  .back { display:inline-block; margin-top:6vh; font-size:13px; }
+  /* 단계별 페이지 (검정 배경, 피그마 스타일) */
+  .step { background:#000; color:var(--lime); }
+  .sh { display:grid; grid-template-columns:1fr 1fr; gap:5vw; margin-bottom:6vh; }
+  .sh h4 { font-weight:300; font-size:clamp(24px,3vw,40px); line-height:1.3; }
+  .sh h4 span { display:inline-block; width:3.2em; }
+  .sh h4 em { font-style:normal; display:block; padding-left:3.2em; }
+  .st { font-size:13px; line-height:1.85; max-width:34em; justify-self:end; }
+  .st p { margin-bottom:1em; }
+  .gal { columns:4 200px; column-gap:10px; }
+  .gal.c3 { columns:3 220px; } .gal.c2 { columns:2 260px; }
+  .gal figure { break-inside:avoid; margin-bottom:10px; }
+  .gal figcaption { font-size:12px; margin-top:6px; }
+  .pal { display:grid; grid-template-columns:repeat(6,1fr); margin:0 -5vw -2vh; }
+  .pal div { border-top:20px solid; }
+  .pal img { aspect-ratio:2/3; object-fit:cover; }
+  .sn { display:flex; flex-wrap:wrap; gap:10px; margin-top:7vh; }
+  .sn a:hover { background:var(--lime); color:#000; }
 
-  /* 연락 */
   .contact { background:var(--red); color:var(--lime); min-height:60vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
   .contact h2 { font-weight:300; font-size:clamp(32px,6vw,80px); line-height:1.1; }
   .contact a { font-size:clamp(16px,2vw,24px); }
 
   @media (max-width:760px) {
-    .about, .info { grid-template-columns:1fr; }
+    .about, .info, .sh { grid-template-columns:1fr; }
     .about .text { columns:1; }
-    .steps { grid-template-columns:1fr 1fr; }
+    .st { justify-self:start; }
     .row { grid-template-columns:auto minmax(0,1fr) auto; gap:8px; }
     .row .frame { width:100% !important; }
-    .collage figure, .collage figure:nth-child(n) { grid-column:span 6; margin-top:0; }
+    .pal { grid-template-columns:repeat(3,1fr); }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
@@ -95,7 +104,7 @@
 
 <section class="slide about">
   <div>
-    <div class="ph" data-label="프로필 사진 (images/portrait.jpg)"><img src="images/portrait.jpg" alt="Yubin Hwang 프로필" onerror="this.remove()"></div>
+    <div class="ph" data-label="프로필 사진 (images/portrait.jpg)"><img src="images/portrait.jpg" alt="Yubin Hwang" onerror="this.remove()"></div>
     <h2>About ME<br>/ Yubin Hwang</h2>
   </div>
   <div class="text">
@@ -119,49 +128,81 @@
 </footer>
 
 <script>
-/* ▼▼ 여기만 고치면 돼요. 작품 순서 = 목차 순서 ▼▼ */
+/* ▼▼ 여기만 고치면 돼요. 배열 순서 = 목차 순서 ▼▼ */
 const works = [
-  { id:"tropic", cat:"Production Design", title:"Tropic", year:"2025", role:"프로덕션 디자인", format:"단편 영화", img:"images/tropic.jpg",
-    desc:"작품 소개와 미술 컨셉을 적어주세요. 공간의 색, 재료, 참고한 시대나 장소를 쓰면 좋아요." },
-  { id:"masks", cat:"Production Design", title:"미술작업 제목", year:"2025", role:"프로덕션 디자인", format:"단편 영화", img:"images/masks.jpg",
-    desc:"가면 소품 제작 등 맡은 역할과 컨셉을 적어주세요." },
-  { id:"dance-for-us", cat:"Film Direct / Scenario", title:"Dance for us", year:"2023", role:"연출 · 각본", format:"단편 영화", img:"images/dance-for-us.jpg",
+  { id:"tropic", no:"003", cat:"Production Design", title:"tropic", ko:"트로픽", year:"2025",
+    thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg",
+    credits:[["Directed and Written by",["Jungyoon Park"]],["Art Director",["Hakjoo Kim"]],["Art team",["Yubin Hwang","Daesun Kang","Gaeun Huh","Kiseon Yoon"]]],
+    desc:"미술팀으로 세트 디자인, 세트 제작, 분장 및 소품 제작, 의상을 맡았습니다." },
+  { id:"baby-doe", no:"004", cat:"Production Design", title:"Baby Doe", ko:"신원미상", year:"2026",
+    thumb:"images/baby-doe.jpg", img:"images/baby-doe.jpg",
+    credits:[["Directed and Written by",["Heesoo Cho"]],["Art Director",["Eunlim Sung"]],["Art Assistant Director",["Yubin Hwang"]],["Art Team",["Hyerin Yoo","Hyeongjun Park","Dayoung Kim","Seohyun Jeon"]]],
+    desc:"작품 소개와 맡은 역할을 적어주세요." },
+  { id:"munster-dom", no:"002", cat:"Film Direct / Scenario", title:"Love in Münster dom", ko:"대성당이 너무 커서 그랬어", year:"2024",
+    thumb:"images/munster-dom.jpg", img:"images/munster-dom.jpg",
+    credits:[["Directed and Written by",["Yubin Hwang"]],["Cast",["Junhyeok Choi","Jiyeon Lee"]]],
     desc:"작품 줄거리와 연출 의도를 적어주세요." },
-  { id:"munster-dom", cat:"Film Direct / Scenario", title:"Love in Munster Dom", year:"2025", role:"연출 · 각본", format:"단편 영화", img:"images/munster-dom.jpg",
+  { id:"dance-for-us", no:"001", cat:"Film Direct / Scenario", title:"Dance for us", ko:"", year:"2023",
+    thumb:"images/dance-for-us.jpg", img:"images/dance-for-us.jpg",
+    credits:[["Directed and Written by",["Yubin Hwang"]],["Cast",["Gwan ji Kim","Miedo Park"]]],
     desc:"작품 줄거리와 연출 의도를 적어주세요." }
 ];
-const stepSets = {
-  "Production Design":[["리서치","레퍼런스와 시대, 장소 조사"],["스케치 · 도면","공간 도면과 컨셉 스케치"],["제작","소품과 세트 제작 과정"],["현장","세팅과 촬영 현장"]],
-  "Film Direct / Scenario":[["시나리오","각본 집필과 수정"],["콘티","스토리보드와 샷 리스트"],["촬영 준비","로케이션, 캐스팅, 리허설"],["연출 현장","촬영과 후반 작업"]]
+
+/* 단계별 페이지. 사진은 images 폴더에 [작품id]-[단계id]-[번호].jpg 이름으로 넣으면 자동 표시 */
+const range = (id, step, n) => Array.from({length:n}, (_,i) => ({ src:`images/${id}-${step}-${i+1}.jpg` }));
+const generic = id => [
+  { id:"research", nav:"리서치", title:"Research", text:["리서치 내용을 적어주세요."], imgs:range(id,"research",3), cols:"" },
+  { id:"sketch",   nav:"스케치", title:"Sketch",   text:["스케치와 도면 설명을 적어주세요."], imgs:range(id,"sketch",3), cols:"c3" },
+  { id:"making",   nav:"제작",   title:"Making",   text:["제작 과정 설명을 적어주세요."], imgs:range(id,"making",3), cols:"c3" },
+  { id:"set",      nav:"현장",   title:"On Set",   text:["현장 설명을 적어주세요."], imgs:range(id,"set",3), cols:"c3" }
+];
+const palette = [["tropic-palette-1","#FAB33E"],["tropic-palette-2","#2B9099"],["tropic-palette-3","#8C0D06"],["tropic-palette-4","#ECD8BC"],["tropic-palette-5","#1640B9"],["tropic-palette-6","#8B9566"]];
+const steps = {
+  tropic: [
+    { id:"story", nav:"Story", title:"Story /<em>Color Palette of the Scenes</em>", palette,
+      text:["박정윤 감독님의 19분 가량의 중단편 영화 ‘트로픽’ 입니다. 자살유가족들 내용을 다루고 있으며, 버추얼 프로덕션 ‘VA corp’ 의 지원을 받아 제작되었습니다. 2026 캐나다 몬트리올 판타지아 국제영화제 단편 경쟁 부문 Cinemapsosa 섹션 초청작이며, 판타지아 국제영화제에서 촬영상 수상했습니다.",
+            "트로픽에서 미술팀으로 세트 디자인, 세트 제작, 분장 및 소품 제작, 의상을 맡았습니다. 트로픽이라는 제목과 맞게 메인 컬러는 초록, 파랑, 노랑, 빨강 등 하와이안 셔츠의 색감에서 영감 받았습니다."] },
+    { id:"research", nav:"리서치", title:"Research /<em>References</em>", text:["참고한 레퍼런스 이미지입니다."], cols:"",
+      imgs:range("tropic","research",11) },
+    { id:"sketch", nav:"스케치", title:"Sketch /<em>3D Set Design</em>", text:["3D 렌더링으로 만든 세트 시안입니다. 설명을 적어주세요."], cols:"c3",
+      imgs:range("tropic","sketch",3).map((o,i)=>({...o,cap:`3D render ${i+1}`})) },
+    { id:"making", nav:"제작", title:"Making /<em>Suit & Mask</em>", cols:"c2",
+      text:["자살한 언니 서우에 대한 트라우마가 있는 선은 악몽에 시달리고 ‘트로픽’ 이라는 트라우마가 형상화된 괴물을 만납니다.","괴물 ‘트로픽’의 수트와 가면을 조화와, 필오프 라텍스, 우레탄 폼 등 다양한 재료를 사용해 제작했습니다."],
+      imgs:[{src:"images/tropic-making-1.jpg",cap:"tropic suit structure"},{src:"images/tropic-making-2.jpg",cap:"tropic mask"}] },
+    { id:"set", nav:"현장", title:"On Set", text:["현장 사진을 넣어주세요."], cols:"c3", imgs:range("tropic","set",3) }
+  ]
 };
-const widths = [46, 60, 72, 56];
-const pad = n => "(" + String(n).padStart(3,"0") + ")";
 
+const widths = [46,60,72,56];
 document.getElementById("toc").innerHTML = works.map((w,i) =>
-  `<a class="row" href="#${w.id}"><span class="no">${pad(i+1)}</span>
-   <div class="frame ph" data-label="${w.title}" style="width:${widths[i%4]}%"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
-   <span class="ttl">${w.title}<i>${w.cat}</i></span></a>`).join("");
+  `<a class="row" href="#${w.id}"><span class="no">(${w.no})</span>
+   <div class="frame ph" data-label="${w.title}" style="width:${widths[i%4]}%"><img src="${w.thumb}" alt="${w.title}" onerror="this.remove()"></div>
+   <span class="ttl">${w.title} (${w.year})<i>${w.cat}</i></span></a>`).join("");
 
-document.getElementById("works").innerHTML = works.map((w,i) => {
-  const steps = stepSets[w.cat].map(s => `<div><b>${s[0]}</b>${s[1]}</div>`).join("");
-  const figs = [1,2,3,4,5,6].map(n =>
-    `<figure><div class="ph" data-label="작업과정 사진 ${n} (images/${w.id}-process-${n}.jpg)"><img src="images/${w.id}-process-${n}.jpg" alt="${w.title} 작업과정 ${n}" onerror="this.remove()"></div><figcaption>${n} 설명을 적어주세요</figcaption></figure>`).join("");
-  return `
-  <section class="slide work-head" id="${w.id}">
-    <div class="top"><span>${pad(i+1)}</span><span>${w.cat}</span></div>
+const fig = (o, label) => `<figure><div class="ph" data-label="${label}"><img src="${o.src}" alt="${label}" onerror="this.remove()"></div>${o.cap ? `<figcaption>${o.cap}</figcaption>` : ""}</figure>`;
+
+document.getElementById("works").innerHTML = works.map(w => {
+  const list = steps[w.id] || generic(w.id);
+  const nav = list.map(s => `<a href="#${w.id}-${s.id}">${s.nav}</a>`).join("");
+  const credits = w.credits.map(c => `<dt>${c[0]}</dt><dd>${c[1].join("<br>")}</dd>`).join("");
+  const pages = list.map((s,i) => {
+    const body = s.palette
+      ? `<div class="pal">${s.palette.map(p => `<div style="border-color:${p[1]}"><img src="images/${p[0]}.jpg" alt="" onerror="this.remove()"></div>`).join("")}</div>`
+      : `<div class="gal ${s.cols}">${s.imgs.map((o,j) => fig(o, `${w.title} ${s.nav} 사진 ${j+1}`)).join("")}</div>`;
+    return `<section class="slide step" id="${w.id}-${s.id}">
+      <div class="sh"><h4><span>${String(i+1).padStart(2,"0")}</span>${s.title}</h4><div class="st">${s.text.map(t=>`<p>${t}</p>`).join("")}</div></div>
+      ${body}
+      <nav class="sn">${nav}<a href="#${w.id}">작품 처음으로</a><a href="#contents">목차</a></nav>
+    </section>`;
+  }).join("");
+  return `<section class="slide work-head" id="${w.id}">
+    <div class="top"><span>(${w.no})</span><span>${w.cat}</span></div>
     <h3>${w.title}</h3>
+    <p class="ko">${w.ko ? w.ko + " " : ""}(${w.year})</p>
     <div class="hero ph" data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
-    <div class="info">
-      <dl><dt>Year</dt><dd>${w.year}</dd><dt>Role</dt><dd>${w.role}</dd><dt>Format</dt><dd>${w.format}</dd></dl>
-      <p>${w.desc}</p>
-    </div>
-  </section>
-  <section class="slide process">
-    <h4>Process</h4>
-    <div class="steps">${steps}</div>
-    <div class="collage">${figs}</div>
-    <a class="back" href="#contents">목차로 돌아가기</a>
-  </section>`;
+    <div class="info"><dl>${credits}</dl><p>${w.desc}</p></div>
+    <nav class="stepnav">${nav}<a href="#contents">목차</a></nav>
+  </section>${pages}`;
 }).join("");
 </script>
 </body>
