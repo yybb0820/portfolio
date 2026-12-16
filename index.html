@@ -151,6 +151,44 @@
     .hero, .hero[style] { height:32vh; }
     .vg { grid-template-columns:1fr; }
   }
+  /* 폰 가로(16:9) 화면: PC 구성을 그대로 두고 크기만 한 화면에 맞게 줄임 */
+  @media (max-height:520px) and (orientation:landscape) {
+    .slide { padding:4vh 4vw; }
+    .intro h1 { font-size:clamp(30px,11vh,60px); }
+    .about { gap:3vw; }
+    .about .text { font-size:10px; line-height:1.55; gap:2vw; }
+    .about .text p { margin-bottom:.6em; }
+    .about h2 { font-size:clamp(18px,7vh,30px); margin-top:10px; }
+    .gl { margin-bottom:3vh; }
+    .it p { font-size:9px; margin-top:6px; }
+    .it .n { font-size:16px; margin-bottom:0; }
+    .it p b { font-size:11px; }
+    .work-head { padding-bottom:3vh; }
+    .work-head .top { font-size:10px; margin-bottom:.5vh; }
+    .work-head h3 { font-size:clamp(26px,9vh,50px); }
+    .work-head .ko { font-size:11px; margin:2px 0 1.5vh; }
+    .hero, .hero[style] { height:36vh; }
+    .hero[style*="--hh"] { height:52vh; }
+    .info { font-size:10px; padding:1.5vh 0 1vh; gap:3vw; }
+    .info dl { gap:2px 10px; grid-template-columns:9em 1fr; }
+    .stepnav a, .sn a { font-size:10px; padding:2px 10px; }
+    .step { padding:5vh 4vw; }
+    .sh h4 { font-size:clamp(16px,6vh,26px); }
+    .st { font-size:10px; line-height:1.6; }
+    .step .sn { margin-top:3vh; }
+    .sl .ph img { max-height:70vh; }
+    .pl { padding:3vh 3vw; gap:1vh; }
+    .pt { font-size:clamp(18px,8vh,34px); }
+    .pm .ph { width:clamp(120px,min(46vh,30vw),400px); }
+    .pd { font-size:10px; line-height:1.5; }
+    .pn { font-size:10px; }
+    .vl { font-size:9px; }
+    .sq i { width:14px; height:14px; }
+    .tx { font-size:11px; line-height:1.7; padding:5vh 4vw; }
+    .vid { padding:4vh 4vw; }
+    .vg video { max-height:60vh; }
+    .menu a { font-size:10px; }
+  }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
 </head>
