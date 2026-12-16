@@ -29,9 +29,10 @@
   .about { min-height:100vh; display:grid; grid-template-columns:minmax(220px,.8fr) 1.7fr; gap:5vw; align-content:center; align-items:start; }
   .about .ph { aspect-ratio:1; }
   .about .ph img { height:100%; object-fit:cover; }
-  .about h2 { font-weight:400; font-size:clamp(26px,3.4vw,44px); line-height:1.3; margin-top:28px; padding-left:45%; white-space:nowrap; }
+  .about h2 { font-weight:400; font-size:clamp(26px,3.4vw,44px); line-height:1.3; margin-top:28px; padding-left:0; white-space:nowrap; }
   .about .text { display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; font-size:13px; line-height:1.75; }
   .about .text p { margin-bottom:1em; }
+  .about .text .en { font-family:var(--font); }
 
   /* 목차: Direct / Production 그룹 + 가로 썸네일 */
   .contents { min-height:100vh; display:flex; flex-direction:column; justify-content:center; font-family:var(--mono); }
@@ -57,8 +58,8 @@
   .work-head h3 { font-weight:300; font-size:clamp(40px,12vh,128px); line-height:1.05; letter-spacing:-0.03em; }
   .work-head .ko { font-size:clamp(16px,2.4vh,26px); margin:6px 0 3vh; }
   .hero { height:42vh; }
-  .hero img { height:100%; object-fit:cover; }
-  .hero.nat { background:none; }
+  .hero img { height:100%; object-fit:cover; object-position:var(--hp,50% 50%); }
+  .hero.nat { background:var(--ink); }
   .hero.nat img { object-fit:contain; }
   .info { display:grid; grid-template-columns:1.1fr 1fr; gap:5vw; padding:3vh 0 2vh; font-size:14px; }
   .info dl { display:grid; grid-template-columns:12em 1fr; gap:10px 12px; }
@@ -108,10 +109,10 @@
   .pd { font-size:clamp(11px,1.5vh,15px); font-weight:500; max-width:32em; line-height:1.6; }
   .sq { display:flex; gap:8px; justify-content:center; }
   .sq i { width:clamp(20px,3.4vh,34px); height:clamp(20px,3.4vh,34px); border:1px solid rgba(230,255,155,.45); }
-  .rc { color:var(--lime); display:flex; flex-direction:column; gap:6px; background:var(--ink); }
+  .rc { color:var(--lime); display:flex; flex-direction:column; justify-content:center; gap:6px; background:var(--ink); min-height:100vh; }
   .rc figure { width:100%; }
   .rc img { width:100%; height:auto; }
-  .tx { padding:10vh 5vw; font-size:clamp(13px,1.9vh,17px); line-height:1.95; max-width:40em; }
+  .tx { padding:8vh 4vw; font-size:clamp(12px,1.8vh,16px); line-height:1.9; word-break:keep-all; text-wrap:pretty; }
   .tx h5 { font-weight:500; font-size:clamp(18px,3vh,30px); margin-bottom:3vh; }
   .tx p { margin-bottom:.35em; }
   .rc figcaption { font-size:12px; padding:6px 12px 10px; }
@@ -125,7 +126,7 @@
   .vg figcaption { font-size:12px; padding-top:8px; }
   .vid .sn a:hover { background:var(--lime); color:#000; }
 
-  .contact { background:var(--red); color:var(--lime); min-height:70vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
+  .contact { background:var(--lime); color:var(--red); min-height:70vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
   .contact h2 { font-weight:300; font-size:clamp(32px,6vw,80px); line-height:1.1; }
   .contact a { font-size:clamp(16px,2vw,24px); }
 
@@ -164,9 +165,13 @@
     <div>
       <p>2004. 08. 20 에 태어났으며 서울예술고등학교 디자인과 졸업 후, 한국예술종합학교 디자인과 재학 중입니다. 커뮤니케이션 전공이지만 영화 연출 및 영화 미술로 활동하고 있습니다.</p>
       <p>저는 쉽게 지나쳐버리는 감각과 감정을 포착하고, 그것을 시각적인 언어로 변환하는 작업에 관심이 있습니다. 특히 청각을 비롯한 감각에서 출발해, 말로 설명하기 어려운 찰나의 감정이나 일상 속에 스쳐 지나가는 생각들을 이미지, 공간, 오브제, 움직임 등의 형태로 옮기는 것을 좋아합니다.<br>저에게 작업한다는 것은 보이지 않던 것을 꺼내어 하나의 형태로 존재하게 만드는 일에 가깝습니다.</p>
-    </div>
-    <div>
       <p>다뤄지지 않았던 소재와 서로 어울리지 않을 것 같은 장르와 요소들을 결합하며 새로운 맥락을 만드는 것에도 관심이 많습니다. 영화 프로덕션에서는 현실을 재현하는 것보다 직접 세트를 구축하고, 하나의 세계관이 분명하게 느껴지는 공간을 만드는 작업을 주로 해왔습니다.<br>추상적인 감각부터 아주 일상적인 인물의 감정과 생각까지, 보이지 않는 것들을 구체적인 세계로 번역하는 사람이고 싶습니다.</p>
+    </div>
+    <div class="en">
+      <p>Born on August 20, 2004, I graduated from Seoul Arts High School and am currently studying Communication Design at Korea National University of Arts, while working in film directing and production design.</p>
+      <p>My practice focuses on capturing overlooked sensations and emotions and translating them into visual language. Often drawing from sensory experiences, particularly sound, I explore fleeting feelings and thoughts through images, spaces, objects, and movement.</p>
+      <p>I am interested in unexplored subjects and unexpected combinations of genres and elements. In film production, I gravitate toward constructing sets and building distinctive worlds rather than simply reproducing reality.</p>
+      <p>Ultimately, I seek to give form to the intangible, translating everything from abstract sensations to everyday human emotions into tangible worlds.</p>
     </div>
   </div>
 </section>
@@ -210,7 +215,7 @@ const treatment = `<div class="tx"><h5>Treatment</h5>${[
 
 const works = [
   { id:"dance-for-us", no:"001", grp:"Direct", role:"Directed and Written", cat:"Film Direct / Scenario", title:"Dance for us", ko:"", year:"2023",
-    thumb:"images/dance-for-us.jpg", img:"images/dance-for-us.jpg",
+    thumb:"images/dance-for-us.jpg", img:"images/dance-hero.jpg", heroNat:true,
     credits:[["Directed and Written by",["Yubin Hwang"]],["Cast",["Gwan ji Kim","Miedo Park"]]],
     desc:"연출 · 각본",
     story:{ title:"Story / Narrative", imgs:["images/dance-story-1.jpg","images/dance-story-2.jpg"],
@@ -219,26 +224,27 @@ const works = [
             "‘Dance for us’는 타인의 존재와 위로란 무엇인지를 고심하다 만든 대사가 없는 흑백 영화입니다. 언어가 아닌 대화가 진정성과 가깝다고 생각했습니다. 고로 모든 대화들이 즉흥과 우연으로 생겨나듯, 아름다운 둘의 즉흥적인 몸의 대화를 담았습니다."] },
     palette:{ bg:"images/dance-for-us.jpg", colors:[["#FFFFFF","White"],["#7D7D7D","Gray"],["#000000","Black"]] },
     pages:[
-      { id:"making", nav:"Making", title:"Making", label:"Dance for us", main:"images/dance-for-us.jpg", pos:"78% 50%", text:"",
+      { id:"making", nav:"Making", title:"Making", label:"Details", main:"images/dance-making-main.jpg", text:"",
         tabs:[ { key:"mood", label:"Mood board", imgs:R("dance-mood",5) },
+               { key:"story", label:"Storyboard", imgs:[{ src:"images/dance-storyboard.jpg" }] },
                { key:"making", label:"Making", imgs:R("dance-making",3) } ] }
     ],
     videos:["videos/dance-for-us-clip-1.mp4","videos/dance-for-us-clip-2.mp4","videos/dance-for-us-clip-3.mp4"] },
 
   { id:"munster-dom", no:"002", grp:"Direct", role:"Directed and Written", cat:"Film Direct / Scenario", title:"Love in Münster dom", ko:"대성당이 너무 커서 그랬어", year:"2024",
-    thumb:"images/munster-dom.jpg", img:"images/munster-dom.jpg",
+    thumb:"images/munster-dom.jpg", img:"images/munster-hero.jpg", heroPos:"50% 58%",
     credits:[["Directed and Written by",["Yubin Hwang"]],["Cast",["Junhyeok Choi","Jiyeon Lee"]]],
     desc:"연출 · 각본",
     story:{ title:"Story / Narrative",
       text:["2025년에 촬영한 5분 초단편 영화입니다.<br>&lt;대성당이 너무 커서 그랬어, Love in munster dom&gt; 은 실화를 각색하여 만들었으며, 극 중에는 권태기 온 커플의 사소한 갈등들을 다룹니다. 서정은 샐러드 파스타를 먹던 와중 근우에게 함께 독일 여행을 갔을 때, 뮌스터 대성당 내부를 둘러보는 근우의 키가 처음으로 작아보여 권태기가 왔음을 실감한다고 고백합니다. 겉보기엔 귀엽지만, 커플에겐 점심을 먹는 5분의 시간 조차 관계를 뒤흔듭니다."] },
     palette:{ bg:"images/munster-dom.jpg", colors:[["#425E81","Steel Blue"],["#6D5E79","Dusty Violet"],["#A7AEBB","Mist"],["#56AB0A","Leaf Green"],["#8E0000","Deep Red"]] },
     pages:[
-      { id:"making", nav:"Making", title:"Making", label:"Love in Münster dom", main:"images/munster-dom.jpg", text:"",
+      { id:"making", nav:"Making", title:"Making", label:"Love in Münster dom", main:"images/munster-making-main.jpg", text:"",
         tabs:[ { key:"treat", label:"Treatment", html:treatment } ] }
     ] },
 
   { id:"tropic", no:"003", grp:"Production", role:"Art Team", cat:"Production Design", title:"tropic", ko:"트로픽", year:"2025",
-    thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg",
+    thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg", heroNat:true,
     credits:[["Directed and Written by",["Jungyoon Park"]],["Art Director",["Hakjoo Kim"]],["Art team",["Yubin Hwang","Daesun Kang","Gaeun Huh","Kiseon Yoon"]]],
     desc:"미술팀 참여<br>세트 디자인 / 세트 제작 / 분장 및 소품 제작 / 의상",
     story:{ title:"Story /<em>Color Palette of the Scenes</em>",
@@ -251,7 +257,7 @@ const works = [
         tabs:[ { key:"ref", label:"Reference", imgs:R("tropic-set-ref",4) },
                { key:"model", label:"3D Model", imgs:R("tropic-set-render",3) },
                { key:"scene", label:"On the Scene", imgs:R("tropic-set-scene",2) } ] },
-      { id:"suit", nav:"Prop", title:"Suit / Mask", label:"tropic mask", main:"images/tropic-suit-main.jpg",
+      { id:"suit", nav:"Prop · Suit / Mask", title:"Suit / Mask", label:"tropic mask", main:"images/tropic-suit-main.jpg",
         text:"자살한 언니 서우에 대한 트라우마가 있는 선은 악몽에 시달리고 ‘트로픽’ 이라는 트라우마가 형상화된 괴물을 만납니다. 괴물 ‘트로픽’의 수트와 가면을 조화와, 필오프 라텍스, 우레탄 폼 등 다양한 재료를 사용해 제작했습니다.",
         tabs:[ { key:"ref", label:"Reference", imgs:R("tropic-suit-ref",6) },
                { key:"making", label:"Making", imgs:[{ src:"images/tropic-suit-making-1.jpg", cap:"tropic suit structure (Blender)" }] },
@@ -259,7 +265,7 @@ const works = [
     ] },
 
   { id:"baby-doe", no:"004", grp:"Production", role:"Art Assistant Director", cat:"Production Design", title:"Baby Doe", ko:"신원미상", year:"2026",
-    thumb:"images/baby-doe.jpg", img:"images/baby-doe.jpg", heroNat:true,
+    thumb:"images/baby-doe.jpg", img:"images/baby-doe.jpg", heroPos:"50% 76%",
     credits:[["Directed and Written by",["Heesoo Cho"]],["Starring",["Lee Na-young"]],["Cast",["Shim Ji Yoo","Son Ji Yu","Kim Tae Hoon","Jeon San Dal","Oh Han Gyeol"]],["Art Director",["Eunlim Sung"]],["Art Assistant Director",["Yubin Hwang"]],["Art Team",["Hyerin Yoo","Hyeongjun Park","Dayoung Kim","Seohyun Jeon"]]],
     desc:"미술 조감독 참여<br>세트 스케치 / 세트 디자인 / 세트 제작 / 소품 제작 / 비주얼 그래픽 디자인",
     story:{ title:"Story /<em>Color Palette of the Scenes</em>", imgs:["images/baby-doe-story-1.jpg"],
@@ -277,7 +283,7 @@ const works = [
         text:"영화의 메인 프롭 중 하나였던 쌍둥이 양 인형 머리를 제작했습니다. 양 머리는 펠트로 제작되어 ‘메리의 정원’ 에 주문 제작 맡겼으며, 인형 패턴 디자인부터 제작을 담당했습니다. 동대문에서 천과 솜 그리고 외의 재료들을 구매해 재봉틀을 이용해 제작했습니다.",
         colors:["#1665CE","#C38924","#A14509"],
         tabs:[ { key:"making", label:"Making", imgs:cap(R("baby-doe-doll-making",6), 0, "작은 오차 범위와 패턴 디자인에도 달라지는 인형의 형태 때문에 이를 해결하고자 5–6 번의 시도 끝에 원하던 형태의 인형을 얻을 수 있었습니다.") },
-               { key:"scene", label:"On the Scene", imgs:R("baby-doe-doll-scene",2) } ] },
+               { key:"scene", label:"On the Scene", imgs:R("baby-doe-doll-scene",1) } ] },
       { id:"masks", nav:"Prop · Sheep masks", title:"Sheep masks", label:"Prop design / making (2)", main:"images/baby-doe-masks-main.jpg",
         text:"약 32명의 아역배우들을 위해 똑같은 특정 디자인의 양가면을 복제, 제작했습니다. 아역 배우들의 얼굴 크기에 맞게, 약 30여개의 가면이 서로 위화감이 없도록 동일하게 만드는 게 중요해 제작 과정에서 다양한 기법을 사용한 프롭이었습니다.",
         tabs:[ { key:"making", label:"Making", imgs:cap(cap(R("baby-doe-masks-making",6), 0, "Trial 1 석고 붕대: plaster cast — 점토로 원하는 모양의 양가면을 만들고 그 위에 석고 붕대를 붙여 캐스팅을 시도했습니다. 마른 뒤 제거할 때 갈라지고 부서지며 안정감이 없어 다른 방법을 모색했습니다."), 3, "Trial 2 파피에 마셰: papier marche — 종이를 갈아 물풀과 섞어 캐스팅하는 방법을 고안해 시도했으나, 간 종이가 붙지 않아 두껍고 얇은 한지 두 종류를 사용해 겹겹이 물풀을 발라가며 캐스팅 하는 방법을 시도했습니다. 마침내 안정성 모두 확보된 양가면 형태를 얻을 수 있었고 그 뒤 30여개의 마스크를 커피, 물감 등으로 채색하는 과정을 거쳤습니다.") },
@@ -350,7 +356,7 @@ document.getElementById("works").innerHTML = works.map(w => {
     <div class="top"><span>(${w.no})</span><span>${w.cat}</span></div>
     <h3>${w.title}</h3>
     <p class="ko">${w.ko ? w.ko + " " : ""}(${w.year})</p>
-    <div class="hero ph${w.heroNat ? " nat" : ""}" data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
+    <div class="hero ph${w.heroNat ? " nat" : ""}"${w.heroPos ? ` style="--hp:${w.heroPos}"` : ""} data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
     <div class="info"><dl>${credits}</dl><p>${w.desc}</p></div>
     <nav class="stepnav">${links}<a href="#contents">목차</a></nav>
   </section>${story}${palette}${pages}${video}`;
