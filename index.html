@@ -96,22 +96,34 @@
   /* 소품 페이지: 왼쪽 흰 고정 패널 + 오른쪽 사진 스크롤 */
   .split { display:grid; grid-template-columns:1fr 1fr; align-items:start; min-height:100vh; background:var(--ink); }
   .pl { position:sticky; top:0; height:100vh; background:var(--red); color:var(--lime); display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding:4vh 4vw 4vh; gap:1.5vh; }
-  .pn { display:flex; flex-wrap:wrap; gap:6px 26px; width:100%; font-size:clamp(13px,1.9vh,18px); text-align:left; }
+  .pn { display:flex; flex-wrap:wrap; gap:4px 22px; width:100%; font-size:clamp(11px,1.5vh,15px); text-align:left; }
   .pn button { font:inherit; background:none; border:0; cursor:pointer; color:inherit; padding:2px 0; border-bottom:1px solid transparent; }
   .pn button:hover, .pn button[aria-pressed="true"] { border-bottom-color:currentColor; }
   .pn a { margin-left:auto; text-decoration:none; }
-  .pt { font-weight:500; font-size:clamp(30px,7.2vh,92px); line-height:1.05; letter-spacing:-0.03em; }
+  .pt { font-weight:500; font-size:clamp(24px,4.8vh,64px); line-height:1.08; letter-spacing:-0.03em; }
   .pm { display:flex; align-items:flex-end; gap:14px; }
-  .vl { writing-mode:vertical-rl; transform:rotate(180deg); font-size:clamp(12px,1.7vh,16px); font-weight:500; }
-  .pm .ph { width:clamp(200px,min(45vh,34vw),560px); aspect-ratio:1; border-radius:10px; }
+  .vl { writing-mode:vertical-rl; transform:rotate(180deg); font-size:clamp(10px,1.3vh,13px); font-weight:500; }
+  .pm .ph { width:clamp(220px,min(58vh,38vw),760px); aspect-ratio:1; border-radius:10px; }
   .pm .ph img { height:100%; object-fit:cover; }
-  .pd { font-size:clamp(14px,1.9vh,19px); font-weight:500; max-width:28em; line-height:1.6; }
+  .pd { font-size:clamp(11px,1.5vh,15px); font-weight:500; max-width:32em; line-height:1.6; }
   .sq { display:flex; gap:8px; justify-content:center; }
   .sq i { width:clamp(20px,3.4vh,34px); height:clamp(20px,3.4vh,34px); border:1px solid rgba(230,255,155,.45); }
-  .rc { color:var(--lime); display:flex; flex-direction:column; gap:6px; }
-  .rc img { width:auto; max-width:100%; margin:0 auto; }
+  .rc { color:var(--lime); display:flex; flex-direction:column; gap:6px; background:var(--ink); }
+  .rc figure { width:100%; }
+  .rc img { width:100%; height:auto; }
+  .tx { padding:10vh 5vw; font-size:clamp(13px,1.9vh,17px); line-height:1.95; max-width:40em; }
+  .tx h5 { font-weight:500; font-size:clamp(18px,3vh,30px); margin-bottom:3vh; }
+  .tx p { margin-bottom:.35em; }
   .rc figcaption { font-size:12px; padding:6px 12px 10px; }
   .rc .ph:not(:has(img)) { aspect-ratio:4/3; }
+
+  /* 영상 페이지 */
+  .vid { background:var(--ink); color:var(--lime); min-height:100vh; padding:6vh 5vw 5vh; display:flex; flex-direction:column; justify-content:space-between; gap:3vh; }
+  .vg { flex:1; display:grid; grid-template-columns:repeat(var(--n,3),1fr); gap:clamp(12px,2vw,28px); align-items:center; justify-items:center; }
+  .vg figure { width:100%; }
+  .vg video { display:block; width:100%; height:auto; aspect-ratio:1884/1080; background:#000; }
+  .vg figcaption { font-size:12px; padding-top:8px; }
+  .vid .sn a:hover { background:var(--lime); color:#000; }
 
   .contact { background:var(--red); color:var(--lime); min-height:70vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
   .contact h2 { font-weight:300; font-size:clamp(32px,6vw,80px); line-height:1.1; }
@@ -128,6 +140,7 @@
     .pl { position:static; height:auto; gap:28px; padding:24px 5vw 40px; }
     .contents { min-height:auto; }
     .pm .ph { width:70vw; }
+    .vg { grid-template-columns:1fr; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 </style>
@@ -175,6 +188,26 @@
 const R = (p, n) => Array.from({length:n}, (_,i) => ({ src:`images/${p}-${i+1}.jpg` }));
 const cap = (list, i, text) => { list[i] = { ...list[i], cap:text }; return list; };
 
+const treatment = `<div class="tx"><h5>Treatment</h5>${[
+"야 나 권태기 온 거 같아",
+"너는 무슨 그런 말을 나 샐러드 파스타 먹을 때 하니…",
+"유명한 밈이 절로 생각나는 뜬금없는 타이밍에 서정이 말했다.",
+"또 왜 저럴까. 난 너가 배고프다고 해서 파스타까지 만들어서 앞에 갖다 바쳤는데.",
+"바질 페스토 양이 부족했던 걸까? 방울 토마토를 내가 너무 많이 먹었나?",
+"근우는 조용히 부엌으로 가 방울 토마토를 더 씻기 시작한다.",
+"권태기 온 것 같다니까 넌 그 와중에 니가 먹을 방울 토마토가 더 중요해?",
+"서정에게 너가 먹을 방울 토마토라고 설명할 수 있지만 근우는 설명하지 않는다.",
+"손을 떨구고 방울 토마토 한 개를 입에 집어넣고 서정을 물끄러미 쳐다본다.",
+"왜 또 대답이 없어 너 이럴 때마다 진짜 김현철 10명 세워두고 왜그래만 반복재생 하고 싶어.",
+"야 너 내 말 안 들려? 권태기 온 거 같다고 너 말 없는 것도 진짜 짜증나고",
+"나 솔직히 너한테 말은 안 했지만 키 164센치인 남자도 만났거든?",
+"너 우리 저번에 독일 갔을 때 기억나? 그때 뮌스터 대성당 갔잖아.",
+"그 큰 대성당 둘러보는데 너가 너무 키가 작아서 정 떨어졌었어.",
+"근우는 방울 토마토를 웅얼거리면서 김현철의 왜그래를 흥얼거리며 방으로 가 침대에 드러눕는다.",
+"너 지금 뭐해?",
+"서정이 어이없다는 듯이 묻자 방울토마토를 한 개 더 씹더니 근우가 말한다.",
+"왜 누워있으면 키 작은 거 티 안 나잖아…"].map(t => `<p>${t}</p>`).join("")}</div>`;
+
 const works = [
   { id:"dance-for-us", no:"001", grp:"Direct", role:"Directed and Written", cat:"Film Direct / Scenario", title:"Dance for us", ko:"", year:"2023",
     thumb:"images/dance-for-us.jpg", img:"images/dance-for-us.jpg",
@@ -184,7 +217,13 @@ const works = [
       text:["선주는 외로운 시간들을 보내며 이해받는다는 감각을 갈망합니다. 평소와 다를 것 없는 하루, 선주는 표출에 대한 욕구를 느끼며 길에서 춤을 추기 시작하고, 집으로 돌아가던 길, 우연히 김을 만납니다.<br>둘은 서로의 존재만으로 위로를 느끼며 말 없는 몸으로 하는 대화를 시작합니다.",
             "2024년도에 첫 연출작을 제작하였습니다. 10분 남짓 길이의 초단편 댄스 필름입니다. 연출과 각본을 담당하였으며 사회에서 다루는 암묵적인 규칙과 정상성에 대해 생각하며 이에 벗어난 자들이 위로를 얻을 수 있었으면 좋겠다는 마음에서 연출했습니다.",
             "‘Dance for us’는 타인의 존재와 위로란 무엇인지를 고심하다 만든 대사가 없는 흑백 영화입니다. 언어가 아닌 대화가 진정성과 가깝다고 생각했습니다. 고로 모든 대화들이 즉흥과 우연으로 생겨나듯, 아름다운 둘의 즉흥적인 몸의 대화를 담았습니다."] },
-    palette:{ bg:"images/dance-for-us.jpg", colors:[["#FFFFFF","White"],["#7D7D7D","Gray"],["#000000","Black"]] } },
+    palette:{ bg:"images/dance-for-us.jpg", colors:[["#FFFFFF","White"],["#7D7D7D","Gray"],["#000000","Black"]] },
+    pages:[
+      { id:"making", nav:"Making", title:"Making", label:"Dance for us", main:"images/dance-for-us.jpg", pos:"78% 50%", text:"",
+        tabs:[ { key:"mood", label:"Mood board", imgs:R("dance-mood",5) },
+               { key:"making", label:"Making", imgs:R("dance-making",3) } ] }
+    ],
+    videos:["videos/dance-for-us-clip-1.mp4","videos/dance-for-us-clip-2.mp4","videos/dance-for-us-clip-3.mp4"] },
 
   { id:"munster-dom", no:"002", grp:"Direct", role:"Directed and Written", cat:"Film Direct / Scenario", title:"Love in Münster dom", ko:"대성당이 너무 커서 그랬어", year:"2024",
     thumb:"images/munster-dom.jpg", img:"images/munster-dom.jpg",
@@ -192,7 +231,11 @@ const works = [
     desc:"연출 · 각본",
     story:{ title:"Story / Narrative",
       text:["2025년에 촬영한 5분 초단편 영화입니다.<br>&lt;대성당이 너무 커서 그랬어, Love in munster dom&gt; 은 실화를 각색하여 만들었으며, 극 중에는 권태기 온 커플의 사소한 갈등들을 다룹니다. 서정은 샐러드 파스타를 먹던 와중 근우에게 함께 독일 여행을 갔을 때, 뮌스터 대성당 내부를 둘러보는 근우의 키가 처음으로 작아보여 권태기가 왔음을 실감한다고 고백합니다. 겉보기엔 귀엽지만, 커플에겐 점심을 먹는 5분의 시간 조차 관계를 뒤흔듭니다."] },
-    palette:{ bg:"images/munster-dom.jpg", colors:[["#425E81","Steel Blue"],["#6D5E79","Dusty Violet"],["#A7AEBB","Mist"],["#56AB0A","Leaf Green"],["#8E0000","Deep Red"]] } },
+    palette:{ bg:"images/munster-dom.jpg", colors:[["#425E81","Steel Blue"],["#6D5E79","Dusty Violet"],["#A7AEBB","Mist"],["#56AB0A","Leaf Green"],["#8E0000","Deep Red"]] },
+    pages:[
+      { id:"making", nav:"Making", title:"Making", label:"Love in Münster dom", main:"images/munster-dom.jpg", text:"",
+        tabs:[ { key:"treat", label:"Treatment", html:treatment } ] }
+    ] },
 
   { id:"tropic", no:"003", grp:"Production", role:"Art Team", cat:"Production Design", title:"tropic", ko:"트로픽", year:"2025",
     thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg",
@@ -247,11 +290,14 @@ const lum = h => { const [r,g,b] = [1,3,5].map(i => parseInt(h.slice(i,i+2),16))
 const figs = (imgs, title, tab) => imgs.map((o,i) =>
   `<figure><div class="ph" data-label="${title} ${tab} 사진 ${i+1}"><img src="${o.src}" alt="${title} ${tab} ${i+1}" onerror="this.remove()"></div>${o.cap ? `<figcaption>${o.cap}</figcaption>` : ""}</figure>`).join("");
 const propMap = {};
+const vsrc = p => p.split("/").map(encodeURIComponent).join("/");
+const tabHtml = (t, p) => t.html || figs(t.imgs, p.title, t.label);
 const navLinks = w => {
   const l = [];
   if (w.story) l.push([`${w.id}-story`, "Story"]);
   l.push([`${w.id}-palette`, "Color Palette"]);
   (w.pages || []).forEach(p => l.push([`${w.id}-${p.id}`, p.nav]));
+  if (w.videos) l.push([`${w.id}-video`, "Video"]);
   return l;
 };
 
@@ -289,13 +335,16 @@ document.getElementById("works").innerHTML = works.map(w => {
     return `<section class="split" id="${w.id}-${p.id}">
       <div class="pl">
         <h4 class="pt">${p.title}</h4>
-        <div class="pm"><span class="vl">${p.label}</span><div class="ph" data-label="${p.label}"><img src="${p.main}" alt="${p.label}" onerror="this.remove()"></div></div>
+        <div class="pm"><span class="vl">${p.label}</span><div class="ph" data-label="${p.label}"><img src="${p.main}" alt="${p.label}"${p.pos ? ` style="object-position:${p.pos}"` : ""} onerror="this.remove()"></div></div>
         ${p.colors ? `<div class="sq">${p.colors.map(c => `<i style="background:${c}"></i>`).join("")}</div>` : ""}
-        <p class="pd">${p.text}</p>
+        ${p.text ? `<p class="pd">${p.text}</p>` : ""}
         <nav class="pn">${p.tabs.map((t,i) => `<button type="button" data-tab="${t.key}" aria-pressed="${i === 0}">${t.label}</button>`).join("")}<a href="#${w.id}">작품 처음으로</a></nav>
       </div>
-      <div class="rc">${figs(p.tabs[0].imgs, p.title, p.tabs[0].label)}</div></section>`;
+      <div class="rc">${tabHtml(p.tabs[0], p)}</div></section>`;
   }).join("");
+  const video = w.videos ? `<section class="slide vid" id="${w.id}-video" aria-label="${w.title} video">
+    <div class="vg" style="--n:${w.videos.length}">${w.videos.map((v,i) => `<figure><video controls playsinline preload="metadata" src="${vsrc(v)}" aria-label="${w.title} clip ${i+1}"></video><figcaption>Clip ${i+1}</figcaption></figure>`).join("")}</div>
+    <nav class="sn">${back}</nav></section>` : "";
 
   return `<section class="slide work-head" id="${w.id}">
     <div class="top"><span>(${w.no})</span><span>${w.cat}</span></div>
@@ -304,7 +353,7 @@ document.getElementById("works").innerHTML = works.map(w => {
     <div class="hero ph${w.heroNat ? " nat" : ""}" data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
     <div class="info"><dl>${credits}</dl><p>${w.desc}</p></div>
     <nav class="stepnav">${links}<a href="#contents">목차</a></nav>
-  </section>${story}${palette}${pages}`;
+  </section>${story}${palette}${pages}${video}`;
 }).join("");
 
 /* 목차 스틸컷 메뉴 열기 / 닫기 */
@@ -315,18 +364,23 @@ const closeMenus = keep => document.querySelectorAll(".it").forEach(it => {
 document.addEventListener("click", e => closeMenus(e.target.closest(".th")));
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeMenus(null); });
 
+let lock = 0, acc = 0;
 /* Reference / Making / On the Scene 버튼 */
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-tab]"); if (!b) return;
   const sec = b.closest(".split"), p = propMap[sec.id], t = p.tabs.find(t => t.key === b.dataset.tab);
   sec.querySelectorAll("[data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  sec.querySelector(".rc").innerHTML = figs(t.imgs, p.title, t.label);
-  sec.scrollIntoView({ behavior:"smooth" });
+  lock = Date.now();
+  window.scrollTo({ top:sec.getBoundingClientRect().top + window.scrollY, behavior:"instant" });
+  sec.querySelector(".rc").innerHTML = tabHtml(t, p);
+  window.scrollTo({ top:sec.getBoundingClientRect().top + window.scrollY, behavior:"instant" });
 });
 
+/* 영상은 하나씩만 재생 */
+document.addEventListener("play", e => document.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); }), true);
+
 /* 방향키(↑ ↓ / PageUp PageDown): 한 페이지씩 이동. 프롭·세트 페이지는 끝까지 내리면 다음 탭 → 다음 페이지 */
-const pageEls = () => [...document.querySelectorAll("header.intro, .about, .contents, .work-head, .step, .pal, .split, .contact")];
-let lock = 0, acc = 0;
+const pageEls = () => [...document.querySelectorAll("header.intro, .about, .contents, .work-head, .step, .pal, .split, .vid, .contact")];
 const goTo = y => { lock = Date.now(); window.scrollTo({ top:Math.max(0, y), behavior:"smooth" }); };
 const nextTab = sec => {
   const btns = [...sec.querySelectorAll("[data-tab]")], i = btns.findIndex(b => b.getAttribute("aria-pressed") === "true");
