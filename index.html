@@ -54,14 +54,14 @@
 
   /* 작품 시작 페이지 */
   .work-head { min-height:100vh; padding-bottom:5vh; display:flex; flex-direction:column; }
-  .work-head .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3vh; }
-  .work-head h3 { font-weight:300; font-size:clamp(40px,12vh,128px); line-height:1.05; letter-spacing:-0.03em; }
+  .work-head .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:1.5vh; }
+  .work-head h3 { font-weight:300; font-size:clamp(36px,9.5vh,112px); line-height:1.05; letter-spacing:-0.03em; }
   .work-head .ko { font-size:clamp(16px,2.4vh,26px); margin:6px 0 3vh; }
-  .hero { height:42vh; }
+  .hero { height:var(--hh,42vh); }
   .hero img { height:100%; object-fit:cover; object-position:var(--hp,50% 50%); }
   .hero.nat { background:var(--ink); }
   .hero.nat img { object-fit:contain; }
-  .info { display:grid; grid-template-columns:1.1fr 1fr; gap:5vw; padding:3vh 0 2vh; font-size:14px; }
+  .info { display:grid; grid-template-columns:1.1fr 1fr; gap:5vw; padding:2vh 0 1.5vh; font-size:14px; }
   .info dl { display:grid; grid-template-columns:12em 1fr; gap:10px 12px; }
   .info dt { opacity:.65; }
   .info p { max-width:30em; }
@@ -215,7 +215,7 @@ const treatment = `<div class="tx"><h5>Treatment</h5>${[
 
 const works = [
   { id:"dance-for-us", no:"001", grp:"Direct", role:"Directed and Written", cat:"Film Direct / Scenario", title:"Dance for us", ko:"", year:"2023",
-    thumb:"images/dance-for-us.jpg", img:"images/dance-hero.jpg", heroNat:true,
+    thumb:"images/dance-for-us.jpg", img:"images/dance-hero.jpg", heroPos:"50% 66%", heroH:"54vh",
     credits:[["Directed and Written by",["Yubin Hwang"]],["Cast",["Gwan ji Kim","Miedo Park"]]],
     desc:"연출 · 각본",
     story:{ title:"Story / Narrative", imgs:["images/dance-story-1.jpg","images/dance-story-2.jpg"],
@@ -244,7 +244,7 @@ const works = [
     ] },
 
   { id:"tropic", no:"003", grp:"Production", role:"Art Team", cat:"Production Design", title:"tropic", ko:"트로픽", year:"2025",
-    thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg", heroNat:true,
+    thumb:"images/tropic-thumb.jpg", img:"images/tropic.jpg", heroPos:"50% 50%", heroH:"54vh",
     credits:[["Directed and Written by",["Jungyoon Park"]],["Art Director",["Hakjoo Kim"]],["Art team",["Yubin Hwang","Daesun Kang","Gaeun Huh","Kiseon Yoon"]]],
     desc:"미술팀 참여<br>세트 디자인 / 세트 제작 / 분장 및 소품 제작 / 의상",
     story:{ title:"Story /<em>Color Palette of the Scenes</em>",
@@ -356,7 +356,7 @@ document.getElementById("works").innerHTML = works.map(w => {
     <div class="top"><span>(${w.no})</span><span>${w.cat}</span></div>
     <h3>${w.title}</h3>
     <p class="ko">${w.ko ? w.ko + " " : ""}(${w.year})</p>
-    <div class="hero ph${w.heroNat ? " nat" : ""}"${w.heroPos ? ` style="--hp:${w.heroPos}"` : ""} data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
+    <div class="hero ph${w.heroNat ? " nat" : ""}"${w.heroPos ? ` style="--hp:${w.heroPos}${w.heroH ? `;--hh:${w.heroH}` : ""}"` : ""} data-label="${w.title}"><img src="${w.img}" alt="${w.title} 스틸컷" onerror="this.remove()"></div>
     <div class="info"><dl>${credits}</dl><p>${w.desc}</p></div>
     <nav class="stepnav">${links}<a href="#contents">목차</a></nav>
   </section>${story}${palette}${pages}${video}`;
