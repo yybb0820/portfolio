@@ -14,7 +14,7 @@
   a { color:inherit; }
   a:focus-visible, button:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
   img { display:block; width:100%; height:auto; }
-  .slide { padding:8vh 5vw; }
+  .slide { padding:6vh 5vw; }
 
   /* 이미지 자리: 사진이 없으면 점선 박스 */
   .ph { position:relative; overflow:hidden; border:1px dashed currentColor; min-height:90px; }
@@ -22,11 +22,11 @@
   .ph::before { content:attr(data-label); position:absolute; inset:0; display:grid; place-items:center; font-size:12px; text-align:center; padding:8px; opacity:.7; }
   .ph img { position:relative; }
 
-  .intro { min-height:100vh; background:var(--red); color:var(--lime); display:flex; flex-direction:column; justify-content:space-between; }
+  .intro { min-height:78vh; background:var(--red); color:var(--lime); display:flex; flex-direction:column; justify-content:space-between; }
   .intro h1 { font-weight:300; font-size:clamp(40px,7.5vw,112px); line-height:1.12; letter-spacing:-0.02em; }
   .intro small { display:block; font-size:12px; line-height:1.5; }
 
-  .about { min-height:100vh; display:grid; grid-template-columns:minmax(220px,.8fr) 1.7fr; gap:5vw; align-content:center; align-items:start; }
+  .about { min-height:72vh; display:grid; grid-template-columns:minmax(220px,.8fr) 1.7fr; gap:5vw; align-content:center; align-items:start; }
   .about .ph { aspect-ratio:1; }
   .about .ph img { height:100%; object-fit:cover; }
   .about h2 { font-weight:400; font-size:clamp(26px,3.4vw,44px); line-height:1.3; margin-top:28px; padding-left:45%; white-space:nowrap; }
@@ -34,30 +34,28 @@
   .about .text p { margin-bottom:1em; }
 
   /* 목차: Direct / Production 그룹 + 가로 썸네일 */
-  .contents { min-height:100vh; display:flex; flex-direction:column; justify-content:center; font-family:var(--mono); }
+  .contents { min-height:68vh; display:flex; flex-direction:column; justify-content:center; font-family:var(--mono); }
   .contents h2 { font-weight:400; font-size:12px; margin-bottom:5vh; }
-  .toc { display:flex; gap:clamp(10px,1.4vw,20px); }
-  .gl { margin-bottom:22px; padding:4px 0; font-size:12px; line-height:1.6; text-transform:uppercase; }
-  .items { display:grid; gap:clamp(10px,1.4vw,20px); }
-  .it { position:relative; }
-  .th { display:block; width:100%; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-align:left; }
-  .th:hover .ph { filter:saturate(1.3); }
-  .menu { position:absolute; top:0; left:0; right:0; aspect-ratio:1.7/1; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:4px; padding:0 14px; background:rgba(0,0,0,.62); color:#fff; overflow:hidden; }
-  .menu[hidden] { display:none; }
-  .menu a { text-decoration:none; font-size:12px; line-height:1.5; }
-  .menu a:hover { text-decoration:underline; text-underline-offset:3px; }
+  .toc { display:grid; grid-template-columns:repeat(4,1fr); column-gap:clamp(10px,1.4vw,20px); align-items:start; }
+  .gl { margin-bottom:14px; padding:4px 0; font-size:12px; line-height:1.6; text-transform:uppercase; }
   .it .ph { aspect-ratio:1.7/1; }
   .it .ph img { height:100%; object-fit:cover; }
+  .th { display:block; width:100%; padding:0; border:0; background:none; font:inherit; color:inherit; cursor:pointer; text-align:left; }
+  .th:hover .ph { filter:saturate(1.3); }
   .it p { font-size:11px; line-height:1.55; margin-top:8px; }
   .it p a { text-decoration:none; }
   .it p a:hover b { text-decoration:underline; text-underline-offset:3px; }
+  .menu { display:flex; flex-direction:column; gap:3px; margin-top:12px; }
+  .menu[hidden] { display:none; }
+  .menu a { text-decoration:none; font-size:12px; line-height:1.5; }
+  .menu a:hover { text-decoration:underline; text-underline-offset:3px; }
 
   /* 작품 시작 페이지 */
   .work-head { padding-bottom:6vh; }
   .work-head .top { display:flex; justify-content:space-between; font-size:13px; margin-bottom:3vh; }
   .work-head h3 { font-weight:300; font-size:clamp(40px,9vw,128px); line-height:1.05; letter-spacing:-0.03em; }
   .work-head .ko { font-size:clamp(16px,2vw,26px); margin:8px 0 5vh; }
-  .hero { aspect-ratio:2.1/1; }
+  .hero { aspect-ratio:2.6/1; }
   .hero img { height:100%; object-fit:cover; }
   .hero.nat { aspect-ratio:auto; }
   .hero.nat img { height:auto; }
@@ -70,7 +68,7 @@
   .stepnav a:hover { background:var(--red); color:var(--lime); }
 
   /* 컬러 팔레트 씬 */
-  .pal { position:relative; min-height:100vh; display:grid; place-items:center; padding:10vh 5vw 12vh; background:#000 center/cover no-repeat; color:#fff; }
+  .pal { position:relative; min-height:76vh; display:grid; place-items:center; padding:8vh 5vw 10vh; background:#000 center/cover no-repeat; color:#fff; }
   .pal::before { content:""; position:absolute; inset:0; background:rgba(0,0,0,.35); }
   .sw { position:relative; display:grid; grid-template-columns:repeat(var(--n,3),var(--w,clamp(90px,17vw,210px))); gap:clamp(12px,2vw,24px); }
   .sw div { aspect-ratio:1/2; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; text-align:center; padding:0 6px 14px; font-size:clamp(10px,1.1vw,14px); line-height:1.4;
@@ -79,7 +77,7 @@
   .pal .sn a:hover { background:#fff; color:#000; }
 
   /* 스토리 (검정) */
-  .step { background:#000; color:var(--lime); padding:12vh 5vw; }
+  .step { background:#000; color:var(--lime); padding:8vh 5vw; }
   .sh { display:grid; grid-template-columns:1fr 1fr; gap:5vw; }
   .sh h4 { font-weight:300; font-size:clamp(24px,3vw,40px); line-height:1.3; }
   .sh h4 span { display:inline-block; width:3.2em; }
@@ -94,8 +92,8 @@
   .step .sn a:hover { background:var(--lime); color:#000; }
 
   /* 소품 페이지: 왼쪽 흰 고정 패널 + 오른쪽 사진 스크롤 */
-  .split { display:grid; grid-template-columns:1fr 1fr; align-items:start; min-height:100vh; background:var(--ink); }
-  .pl { position:sticky; top:0; height:100vh; background:#fff; color:var(--red); display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding:28px 4vw 5vh; }
+  .split { display:grid; grid-template-columns:1fr 1fr; align-items:start; min-height:84vh; background:var(--ink); }
+  .pl { position:sticky; top:0; height:84vh; background:#fff; color:var(--red); display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center; padding:22px 4vw 4vh; }
   .pn { display:flex; flex-wrap:wrap; gap:6px 22px; width:100%; font-size:13px; text-align:left; }
   .pn button { font:inherit; background:none; border:0; cursor:pointer; color:inherit; padding:2px 0; border-bottom:1px solid transparent; }
   .pn button:hover, .pn button[aria-pressed="true"] { border-bottom-color:currentColor; }
@@ -103,7 +101,7 @@
   .pt { font-weight:500; font-size:clamp(28px,4vw,56px); line-height:1.05; letter-spacing:-0.03em; }
   .pm { display:flex; align-items:flex-end; gap:14px; }
   .vl { writing-mode:vertical-rl; transform:rotate(180deg); font-size:12px; font-weight:500; }
-  .pm .ph { width:clamp(150px,17vw,250px); aspect-ratio:4/5; border-radius:10px; }
+  .pm .ph { width:clamp(220px,calc(17vw + 76px),330px); aspect-ratio:1; border-radius:10px; }
   .pm .ph img { height:100%; object-fit:cover; }
   .pd { font-size:14px; font-weight:400; max-width:26em; }
   .sq { display:flex; gap:8px; justify-content:center; }
@@ -112,7 +110,7 @@
   .rc figcaption { font-size:12px; padding:6px 12px 10px; }
   .rc .ph:not(:has(img)) { aspect-ratio:4/3; }
 
-  .contact { background:var(--red); color:var(--lime); min-height:60vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
+  .contact { background:var(--red); color:var(--lime); min-height:44vh; display:flex; flex-direction:column; justify-content:flex-end; gap:12px; }
   .contact h2 { font-weight:300; font-size:clamp(32px,6vw,80px); line-height:1.1; }
   .contact a { font-size:clamp(16px,2vw,24px); }
 
@@ -121,8 +119,8 @@
     .about .text { grid-template-columns:1fr; }
     .about h2 { padding-left:0; }
     .st { justify-self:start; margin-top:20px; }
-    .toc { flex-direction:column; gap:32px; }
-    .items { grid-template-columns:repeat(2,1fr) !important; }
+    .toc { grid-template-columns:repeat(2,1fr); row-gap:22px; }
+    .gl { display:none; }
     .pl { position:static; height:auto; gap:28px; padding:24px 5vw 40px; }
   }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
@@ -200,23 +198,23 @@ const works = [
             "트로픽에서 미술팀으로 세트 디자인, 세트 제작, 분장 및 소품 제작, 의상을 맡았습니다. 트로픽이라는 제목과 맞게 메인 컬러는 초록, 파랑, 노랑, 빨강 등 하와이안 셔츠의 색감에서 영감 받았습니다."] },
     palette:{ bg:"images/tropic-thumb.jpg", colors:[["#FAB33E","Marigold"],["#2B9099","Lagoon Teal"],["#8C0D06","Brick Red"],["#ECD8BC","Sand"],["#1640B9","Cobalt Blue"],["#8B9566","Sage"]] },
     pages:[
-      { id:"set", nav:"Set", title:"3D Set Design", label:"3D set render", main:"images/tropic-set-main.jpg",
-        text:"세트 디자인 설명을 적어주세요.",
-        tabs:[ { key:"ref", label:"Reference", imgs:R("tropic-set-ref",5) },
-               { key:"making", label:"Making", imgs:R("tropic-set-making",3) },
+      { id:"set", nav:"Set", title:"Bathroom set<br>3D design", label:"3D set render", main:"images/tropic-set-main.jpg",
+        text:"시간이 흐르면 흐를수록 점점 지저분해지고 자연 아포칼립스가 되는 듯한 화장실 연출을 위해 영화에서는 일반 화장실, 풀과 이끼가 자란 트로픽이 등장하는 화장실 총 두 버전이 등장합니다. 화장실 타일 선정, 촬영 전 비주얼 테스트용 블렌더 모델링, 이끼 및 벽에 난 식물 간지를 담당했습니다.",
+        tabs:[ { key:"ref", label:"Reference", imgs:R("tropic-set-ref",4) },
+               { key:"model", label:"3D Model", imgs:R("tropic-set-render",3) },
                { key:"scene", label:"On the Scene", imgs:R("tropic-set-scene",2) } ] },
       { id:"suit", nav:"Prop", title:"Suit / Mask", label:"tropic mask", main:"images/tropic-suit-main.jpg",
         text:"자살한 언니 서우에 대한 트라우마가 있는 선은 악몽에 시달리고 ‘트로픽’ 이라는 트라우마가 형상화된 괴물을 만납니다. 괴물 ‘트로픽’의 수트와 가면을 조화와, 필오프 라텍스, 우레탄 폼 등 다양한 재료를 사용해 제작했습니다.",
         tabs:[ { key:"ref", label:"Reference", imgs:R("tropic-suit-ref",6) },
                { key:"making", label:"Making", imgs:[{ src:"images/tropic-suit-making-1.jpg", cap:"tropic suit structure (Blender)" }] },
-               { key:"scene", label:"On the Scene", imgs:R("tropic-suit-scene",2) } ] }
+               { key:"scene", label:"On the Scene", imgs:R("tropic-suit-scene",3) } ] }
     ] },
 
   { id:"baby-doe", no:"004", grp:"Production", role:"Art Assistant Director", cat:"Production Design", title:"Baby Doe", ko:"신원미상", year:"2026",
     thumb:"images/baby-doe.jpg", img:"images/baby-doe.jpg", heroNat:true,
     credits:[["Directed and Written by",["Heesoo Cho"]],["Starring",["Lee Na-young"]],["Cast",["Shim Ji Yoo","Son Ji Yu","Kim Tae Hoon","Jeon San Dal","Oh Han Gyeol"]],["Art Director",["Eunlim Sung"]],["Art Assistant Director",["Yubin Hwang"]],["Art Team",["Hyerin Yoo","Hyeongjun Park","Dayoung Kim","Seohyun Jeon"]]],
     desc:"미술 조감독 참여<br>세트 스케치 / 세트 디자인 / 세트 제작 / 소품 제작 / 비주얼 그래픽 디자인",
-    story:{ title:"Story /<em>Color Palette of the Scenes</em>", bg:"#0D1E41", imgs:["images/baby-doe-story-1.jpg"],
+    story:{ title:"Story /<em>Color Palette of the Scenes</em>", imgs:["images/baby-doe-story-1.jpg"],
       text:["2025년 미술 조감독으로 참여했던 조희수 감독님의 ‘신원미상 baby doe’ 입니다. 한국콘텐츠진흥원 지원작이며 2026 BIFF 와이드 앵글 한국단편경쟁 섹션 초청작입니다.",
             "2050년 감시체계 아래의 대한민국, 형사 진이가 신원 미등록 아동 범죄조직 ‘노란 양떼들’을 추적합니다.",
             "전반적인 프로덕션; 세트 스케치, 세트 디자인, 세트 제작, 소품 제작, AI 기반 이미지 생성 및 편집을 통한 비주얼 그래픽 디자인을 중심으로 참여했습니다."] },
@@ -225,8 +223,8 @@ const works = [
       { id:"set", nav:"Set", title:"Warehouse", label:"Set Design", main:"images/baby-doe-set-main.jpg",
         text:"당진에 있는 창고를 빌려 아역배우들 ‘노란 양떼들’의 거점지 세트를 디자인 및 세팅 했습니다.",
         colors:["#000000","#F0C006","#D83E16","#946C46"],
-        tabs:[ { key:"making", label:"Making", imgs:R("baby-doe-set-making",4) },
-               { key:"scene", label:"On the Scene", imgs:R("baby-doe-set-scene",1) } ] },
+        tabs:[ { key:"making", label:"Making", imgs:[{src:"images/baby-doe-set-making-0.jpg",cap:"Set design (SketchUp)"},...R("baby-doe-set-making",4)] },
+               { key:"scene", label:"On the Scene", imgs:R("baby-doe-set-scene",2) } ] },
       { id:"doll", nav:"Prop · Sheep doll", title:"Double head sheep doll", label:"Prop design / making (1)", main:"images/baby-doe-doll-main.jpg",
         text:"영화의 메인 프롭 중 하나였던 쌍둥이 양 인형 머리를 제작했습니다. 양 머리는 펠트로 제작되어 ‘메리의 정원’ 에 주문 제작 맡겼으며, 인형 패턴 디자인부터 제작을 담당했습니다. 동대문에서 천과 솜 그리고 외의 재료들을 구매해 재봉틀을 이용해 제작했습니다.",
         colors:["#1665CE","#C38924","#A14509"],
@@ -234,7 +232,7 @@ const works = [
                { key:"scene", label:"On the Scene", imgs:R("baby-doe-doll-scene",2) } ] },
       { id:"masks", nav:"Prop · Sheep masks", title:"Sheep masks", label:"Prop design / making (2)", main:"images/baby-doe-masks-main.jpg",
         text:"약 32명의 아역배우들을 위해 똑같은 특정 디자인의 양가면을 복제, 제작했습니다. 아역 배우들의 얼굴 크기에 맞게, 약 30여개의 가면이 서로 위화감이 없도록 동일하게 만드는 게 중요해 제작 과정에서 다양한 기법을 사용한 프롭이었습니다.",
-        tabs:[ { key:"making", label:"Making", imgs:cap(cap(R("baby-doe-masks-making",5), 0, "Trial 1 석고 붕대: plaster cast — 점토로 원하는 모양의 양가면을 만들고 그 위에 석고 붕대를 붙여 캐스팅을 시도했습니다. 마른 뒤 제거할 때 갈라지고 부서지며 안정감이 없어 다른 방법을 모색했습니다."), 3, "Trial 2 파피에 마셰: papier marche — 종이를 갈아 물풀과 섞어 캐스팅하는 방법을 고안해 시도했으나, 간 종이가 붙지 않아 두껍고 얇은 한지 두 종류를 사용해 겹겹이 물풀을 발라가며 캐스팅 하는 방법을 시도했습니다. 마침내 안정성 모두 확보된 양가면 형태를 얻을 수 있었고 그 뒤 30여개의 마스크를 커피, 물감 등으로 채색하는 과정을 거쳤습니다.") },
+        tabs:[ { key:"making", label:"Making", imgs:cap(cap(R("baby-doe-masks-making",6), 0, "Trial 1 석고 붕대: plaster cast — 점토로 원하는 모양의 양가면을 만들고 그 위에 석고 붕대를 붙여 캐스팅을 시도했습니다. 마른 뒤 제거할 때 갈라지고 부서지며 안정감이 없어 다른 방법을 모색했습니다."), 3, "Trial 2 파피에 마셰: papier marche — 종이를 갈아 물풀과 섞어 캐스팅하는 방법을 고안해 시도했으나, 간 종이가 붙지 않아 두껍고 얇은 한지 두 종류를 사용해 겹겹이 물풀을 발라가며 캐스팅 하는 방법을 시도했습니다. 마침내 안정성 모두 확보된 양가면 형태를 얻을 수 있었고 그 뒤 30여개의 마스크를 커피, 물감 등으로 채색하는 과정을 거쳤습니다.") },
                { key:"scene", label:"On the Scene", imgs:R("baby-doe-masks-scene",3) } ] }
     ] }
 ];
@@ -255,12 +253,13 @@ const navLinks = w => {
 /* 목차: 그룹(Direct / Production) + 스틸컷. 스틸컷을 누르면 글씨 버튼이 나와요 */
 const groups = [];
 works.forEach(w => { const g = groups[groups.length - 1]; (g && g.name === w.grp) ? g.items.push(w) : groups.push({ name:w.grp, items:[w] }); });
-document.getElementById("toc").innerHTML = groups.map(g =>
-  `<div class="grp" style="flex:${g.items.length}"><p class="gl">${g.name}</p>
-   <div class="items" style="grid-template-columns:repeat(${g.items.length},1fr)">${g.items.map(w =>
-     `<div class="it"><button type="button" class="th" aria-expanded="false" aria-label="${w.title} 메뉴 열기"><div class="ph" data-label="${w.title}"><img src="${w.thumb}" alt="${w.title}" onerror="this.remove()"></div></button>
-      <div class="menu" hidden>${navLinks(w).map(l => `<a href="#${l[0]}">${l[1]}</a>`).join("")}</div>
-      <p><a href="#${w.id}"><b>(${w.no}) ${w.title}</b></a><br>${w.role}<br>${w.year}</p></div>`).join("")}</div></div>`).join("");
+let col = 1;
+const labels = groups.map(g => { const l = `<p class="gl" style="grid-column:${col} / span ${g.items.length}">${g.name}</p>`; col += g.items.length; return l; }).join("");
+const items = works.map(w =>
+  `<div class="it"><button type="button" class="th" aria-expanded="false" aria-label="${w.title} 메뉴 열기"><div class="ph" data-label="${w.title}"><img src="${w.thumb}" alt="${w.title}" onerror="this.remove()"></div></button>
+   <p><a href="#${w.id}"><b>(${w.no}) ${w.title}</b></a><br>${w.role}<br>${w.year}</p>
+   <div class="menu" hidden>${navLinks(w).map(l => `<a href="#${l[0]}">${l[1]}</a>`).join("")}</div></div>`).join("");
+document.getElementById("toc").innerHTML = labels + items;
 
 document.getElementById("works").innerHTML = works.map(w => {
   const back = `<a href="#${w.id}">작품 처음으로</a><a href="#contents">목차</a>`;
