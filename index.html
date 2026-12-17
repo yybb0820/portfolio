@@ -363,7 +363,7 @@ const figs = (imgs, title, tab) => imgs.map((o,i) =>
 const propMap = {};
 const vsrc = p => p.split("/").map(encodeURIComponent).join("/");
 const tabHtml = (t, p) => t.html || figs(t.imgs, p.title, t.label);
-const rcClass = (t, p) => "rc" + (t.html || p.id === "making" ? "" : t.key === "scene" ? " fit" : " one");
+const rcClass = (t, p) => "rc" + (t.html ? "" : t.key === "scene" ? " fit" : " one");
 const navLinks = w => {
   const l = [];
   if (w.story) l.push([`${w.id}-story`, "Story"]);
@@ -485,11 +485,22 @@ document.addEventListener("keydown", e => {
   e.preventDefault();
   if (Date.now() - lock > 450) step(dir);
 });
-/* PC(마우스·트랙패드): 스크롤·휠·스크롤바 이동을 막고 방향키(↑ ↓ PageUp PageDown)로만 이동 */
+/* PC(마우스·트랙패드): 자유 스크롤·스크롤바는 막고, 휠이나 방향키(↑ ↓ PageUp PageDown)로 한 페이지씩만 이동 */
 if (window.matchMedia("(pointer:fine)").matches) {
   document.documentElement.classList.add("keyonly");
   const stop = e => { if (!e.ctrlKey) e.preventDefault(); };
-  window.addEventListener("wheel", stop, { passive:false });
+  // 휠·트랙패드도 방향키처럼 한 번에 한 페이지(한 장)씩 이동
+  let lastW = 0, armed = true;
+  window.addEventListener("wheel", e => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const now = Date.now();
+    if (now - lastW > 140) armed = true;
+    lastW = now;
+    if (!armed || Math.abs(e.deltaY) < 4) return;
+    armed = false;
+    if (now - lock > 450) step(e.deltaY > 0 ? 1 : -1);
+  }, { passive:false });
   window.addEventListener("touchmove", stop, { passive:false });
   document.addEventListener("mousedown", e => { if (e.button === 1) e.preventDefault(); });   // 휠 클릭 자동스크롤 방지
   document.addEventListener("keydown", e => {
